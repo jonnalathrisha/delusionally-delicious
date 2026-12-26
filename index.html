@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover delicious comfort food and build your order at Delusionally Delicious.">
+  <meta name="theme-color" content="#fff4e8">
+  <title>Delusionally Delicious | Food that makes you smile</title>
+  <style>
+    :root{--coral:#f36f61;--peach:#ffd7c2;--cream:#fff8f0;--ink:#332b28;--muted:#786d67;--green:#527b55}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff8ef,#ffe9dc);min-height:100vh}
+    button,input,select{font:inherit} button{cursor:pointer}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,5vw,64px);background:#fffaf5eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);border-bottom:1px solid #f4dfd1}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--coral);letter-spacing:-.5px}.brand img{width:42px;height:42px;object-fit:contain;border-radius:50%}
+    .cart-button,.primary{border:0;border-radius:999px;padding:11px 18px;background:var(--coral);color:white;font-weight:750;box-shadow:0 7px 18px #f36f6130}.cart-button:hover,.primary:hover{filter:brightness(.95);transform:translateY(-1px)}
+    .hero{padding:54px 20px 42px;text-align:center;background:linear-gradient(#fff3e7d9,#fff3e7ed),url("background.jpg") center/cover}
+    .hero img{width:min(180px,42vw);max-height:130px;object-fit:contain}
+    .eyebrow{color:var(--green);font-size:.78rem;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.05;margin:12px 0;color:#d95e52;letter-spacing:-1.8px}
+    .hero p{color:var(--muted);max-width:580px;margin:0 auto 22px}
+    .branch{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #f2d8c8;padding:9px 14px;border-radius:14px;color:var(--muted)}
+    select{border:0;background:transparent;color:var(--ink);font-weight:650;outline:none}
+    main{max-width:1180px;margin:auto;padding:34px 20px 70px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    h2{margin:0;font-size:clamp(1.5rem,3vw,2rem)}.sub{color:var(--muted);margin:5px 0 0}
+    .tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+    .tools input,.tools select{background:white;border:1px solid #efd9cc;border-radius:12px;padding:12px 14px}
+    .tools input{flex:1;min-width:190px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+    .filter{border:1px solid #edcfc0;background:#fff9f4;color:var(--muted);padding:8px 14px;border-radius:99px}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}
+    .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .item{background:#fffdf9;border:1px solid #f2e3d9;border-radius:20px;padding:12px;box-shadow:0 10px 30px #63351b0b;transition:.2s}
+    .item:hover{transform:translateY(-4px);box-shadow:0 15px 32px #63351b16}
+    .item img{width:100%;height:175px;object-fit:cover;border-radius:14px;background:#f7eee7}
+    .item-body{padding:7px 4px 3px}.tag{font-size:.72rem;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+    .item h3{margin:6px 0;font-size:1.08rem}.description{font-size:.88rem;color:var(--muted);min-height:40px;margin:0 0 12px}
+    .item-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-size:1.1rem;font-weight:900}
+    .add{border:0;border-radius:999px;padding:9px 13px;background:var(--peach);color:#7a4037;font-weight:800}.add:hover{background:#ffc2a7}
+    .empty{grid-column:1/-1;text-align:center;padding:45px 10px;color:var(--muted);background:#fffaf6;border-radius:18px}
+    footer{text-align:center;padding:26px 16px;background:#ffe5d5;color:#6d5147;font-size:.9rem}
+    .overlay{position:fixed;inset:0;background:#21171380;z-index:9;opacity:0;pointer-events:none;transition:.2s}.overlay.show{opacity:1;pointer-events:auto}
+    .drawer{position:fixed;z-index:10;right:0;top:0;height:100%;width:min(420px,100%);background:#fffaf6;padding:22px;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column;box-shadow:-10px 0 35px #0002}.drawer.show{transform:translateX(0)}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer-head h2{font-size:1.5rem}
+    .icon-button{border:0;background:#f8e8df;border-radius:50%;width:38px;height:38px;font-size:1.2rem}
+    .cart-lines{overflow:auto;flex:1;margin:16px 0}.cart-line{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px 0;border-bottom:1px solid #f0ded3}.cart-line small{display:block;color:var(--muted);margin-top:3px}
+    .qty{display:flex;align-items:center;gap:8px}.qty button{border:0;background:#f8e8df;border-radius:8px;width:27px;height:27px;font-weight:900}
+    .cart-total{border-top:1px solid #ead8cd;padding-top:16px}.total-row{display:flex;justify-content:space-between;font-weight:900;font-size:1.15rem;margin:10px 0 16px}
+    .checkout{width:100%;padding:13px}.note{font-size:.78rem;color:var(--muted);line-height:1.5;margin-top:10px}
+    @media(max-width:600px){.topbar{padding:10px 14px}.brand span{font-size:.92rem}.hero{padding:38px 16px}.section-head{align-items:start}.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item{padding:8px;border-radius:15px}.item img{height:125px}.item h3{font-size:.95rem}.description{font-size:.8rem;min-height:54px}.add{padding:8px 10px;font-size:.8rem}.price{font-size:1rem}main{padding:26px 12px 48px}}
+    @media(max-width:370px){.menu{grid-template-columns:1fr}.item img{height:180px}}
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand"><img src="logo.png" alt=""><span>Delusionally Delicious</span></div>
+    <button class="cart-button" id="openCart" aria-label="Open shopping cart">🛒 Cart <span id="cartCount">0</span></button>
+  </nav>
+  <header class="hero">
+    <img src="logo.png" alt="Delusionally Delicious logo">
+    <div class="eyebrow">Good food. Great mood.</div>
+    <h1>Follow your cravings.</h1>
+    <p>From cheesy comfort food to sweet little treats, find your next favourite bite.</p>
+    <label class="branch">📍 Choose a branch
+      <select id="branch" aria-label="Choose your nearest branch">
+        <option>Maisammaguda</option><option>Medchal</option><option>Kompally</option><option>Kukatpally</option><option>Jubilee Hills</option><option>Banjara Hills</option><option>Secunderabad</option><option>LB Nagar</option><option>Uppal</option>
+      </select>
+    </label>
+  </header>
+  <main>
+    <div class="section-head"><div><div class="eyebrow">Made for your appetite</div><h2>Explore the menu</h2><p class="sub">Pick a treat and add it to your cart.</p></div></div>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search your cravings..." aria-label="Search menu">
+      <select id="sort" aria-label="Sort menu"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="az">Name: A to Z</option></select>
+    </div>
+    <div class="filters" id="filters" aria-label="Filter menu">
+      <button class="filter active" data-category="All">All items</button><button class="filter" data-category="Mains">Mains</button><button class="filter" data-category="Snacks">Snacks</button><button class="filter" data-category="Desserts">Desserts</button>
+    </div>
+    <section class="menu" id="menu" aria-live="polite"></section>
+  </main>
+  <footer>© <span id="year"></span> Delusionally Delicious · Made with a little extra love ❤️</footer>
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping cart" aria-modal="true" role="dialog">
+    <div class="drawer-head"><h2>Your delicious picks</h2><button class="icon-button" id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="cart-lines" id="cartLines"></div>
+    <div class="cart-total"><div class="total-row"><span>Total</span><span id="total">₹0</span></div><button class="primary checkout" id="checkout">Continue to checkout</button><p class="note">Demo checkout: no payment or order is processed. Connect a secure ordering backend to accept real orders.</p></div>
+  </aside>
+  <script>
+    const products = [
+      {id:1,name:"Fingerino Burgerino",price:600,category:"Mains",image:"burgerr.webp",description:"A big, juicy burger for a seriously hungry mood."},
+      {id:2,name:"Pizzoranza",price:400,category:"Mains",image:"biryani.jpeg",description:"A cheesy comfort-food favourite, made for sharing."},
+      {id:3,name:"Bombastic Biryani",price:100,category:"Mains",image:"biryani.jpeg",description:"Aromatic, flavour-packed rice for your spice cravings."},
+      {id:4,name:"Unicorn Cupcake",price:300,category:"Desserts",image:"chocoimage.jpeg",description:"A colourful, sweet little pick-me-up."},
+      {id:5,name:"Dancing Donut",price:400,category:"Desserts",image:"donut.jpeg",description:"A delightful treat to make your day sweeter."},
+      {id:6,name:"Wrap It Up",price:150,category:"Snacks",image:"franky.jpeg",description:"A tasty wrap for cravings on the go."},
+      {id:7,name:"Choco Storm",price:250,category:"Desserts",image:"chocostorm.jpeg",description:"A chocolatey treat for your sweetest moments."},
+      {id:8,name:"Taco Tornado",price:200,category:"Snacks",image:"taco.jpeg",description:"A flavour-packed snack with a little twist."}
+    ];
+    const cart = new Map(); let category = "All";
+    const menu = document.getElementById("menu");
+    const money = n => "₹" + n.toLocaleString("en-IN");
+    function renderMenu(){
+      const query=document.getElementById("search").value.trim().toLowerCase();
+      let list=products.filter(p=>(category==="All"||p.category===category)&&(p.name.toLowerCase().includes(query)||p.description.toLowerCase().includes(query)));
+      const sort=document.getElementById("sort").value;
+      if(sort==="low")list.sort((a,b)=>a.price-b.price); if(sort==="high")list.sort((a,b)=>b.price-a.price); if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+      menu.innerHTML=list.length?list.map(p=>`<article class="item"><img src="${p.image}" alt="${p.name}" loading="lazy"><div class="item-body"><span class="tag">${p.category}</span><h3>${p.name}</h3><p class="description">${p.description}</p><div class="item-bottom"><span class="price">${money(p.price)}</span><button class="add" data-add="${p.id}">+ Add</button></div></div></article>`).join(""):'<div class="empty">No matches yet. Try another search or category.</div>';
+    }
+    function renderCart(){
+      const lines=[...cart.entries()]; document.getElementById("cartCount").textContent=lines.reduce((n,[,q])=>n+q,0);
+      document.getElementById("cartLines").innerHTML=lines.length?lines.map(([id,q])=>{const p=products.find(x=>x.id===id);return `<div class="cart-line"><div><strong>${p.name}</strong><small>${money(p.price)} each · ${money(p.price*q)}</small></div><div class="qty"><button data-qty="${id}" data-delta="-1" aria-label="Remove one ${p.name}">−</button><span>${q}</span><button data-qty="${id}" data-delta="1" aria-label="Add one ${p.name}">+</button></div></div>`}).join(""):'<div class="empty">Your cart is empty.<br>Find something delicious!</div>';
+      document.getElementById("total").textContent=money(lines.reduce((sum,[id,q])=>sum+products.find(p=>p.id===id).price*q,0));
+    }
+    function showCart(show){document.getElementById("drawer").classList.toggle("show",show);document.getElementById("overlay").classList.toggle("show",show)}
+    menu.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const id=Number(b.dataset.add);cart.set(id,(cart.get(id)||0)+1);renderCart();b.textContent="Added ✓";setTimeout(()=>{if(b.isConnected)b.textContent="+ Add"},800)});
+    document.getElementById("cartLines").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(!b)return;const id=Number(b.dataset.qty),next=(cart.get(id)||0)+Number(b.dataset.delta);if(next<=0)cart.delete(id);else cart.set(id,next);renderCart()});
+    document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;category=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderMenu()});
+    document.getElementById("search").addEventListener("input",renderMenu);document.getElementById("sort").addEventListener("change",renderMenu);
+    document.getElementById("openCart").addEventListener("click",()=>showCart(true));document.getElementById("closeCart").addEventListener("click",()=>showCart(false));document.getElementById("overlay").addEventListener("click",()=>showCart(false));
+    document.getElementById("checkout").addEventListener("click",()=>{if(!cart.size){alert("Your cart is empty. Add something delicious first!");return}alert("Thanks for trying Delusionally Delicious! This is a demo checkout, so no order or payment has been placed.");});
+    document.getElementById("year").textContent=new Date().getFullYear();renderMenu();renderCart();
+  </script>
+</body>
+</html>
