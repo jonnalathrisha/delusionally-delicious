@@ -75,12 +75,18 @@ exports.verifyRazorpayPayment = onCall({ region: "asia-south1", enforceAppCheck:
   if (!snap.exists || snap.data().userId !== request.auth.uid) throw new HttpsError("not-found", "Order not found.");
   const order = snap.data();
   if (order.razorpayOrderId !== razorpay_order_id) throw new HttpsError("failed-precondition", "Payment order does not match.");
-  const razorpay = new Razorpay({ key_id: razorpayKeyId.value(), key_secret: razorpayKeySecret.value() });
-  const payment = await razorpay.payments.fetch(razorpay_payment_id);
-  if (payment.order_id !== razorpay_order_id || payment.status !== "captured") throw new HttpsError("failed-precondition", "Payment has not been successfully authorized.");
+  if (order.paymentStatus === "paid") {
+    if (order.razorpayPaymentId === razorpay_payment_id) return { verified: true };
+    throw new HttpsError("already-exists", "This order has already been paid.");
+  }
   const expected = crypto.createHmac("sha256", razorpayKeySecret.value()).update(razorpay_order_id + "|" + razorpay_payment_id).digest("hex");
   const a = Buffer.from(expected), b = Buffer.from(razorpay_signature);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) throw new HttpsError("permission-denied", "Payment signature is invalid.");
+  const razorpay = new Razorpay({ key_id: razorpayKeyId.value(), key_secret: razorpayKeySecret.value() });
+  let payment = await razorpay.payments.fetch(razorpay_payment_id);
+  if (payment.order_id !== razorpay_order_id) throw new HttpsError("failed-precondition", "Payment does not match this order.");
+  if (payment.status === "authorized") payment = await razorpay.payments.capture(razorpay_payment_id, order.amount * 100, "INR");
+  if (payment.status !== "captured") throw new HttpsError("failed-precondition", "Payment has not been captured successfully.");
   await ref.update({ paymentStatus: "paid", orderStatus: "received", razorpayPaymentId: razorpay_payment_id, updatedAt: FieldValue.serverTimestamp() });
   return { verified: true };
 });
