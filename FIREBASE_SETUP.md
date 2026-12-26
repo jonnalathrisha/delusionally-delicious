@@ -8,7 +8,7 @@ The repository now contains the Firebase client integration, Firestore rules, Cl
 2. Add a Web App and copy its Firebase config.
 3. Enable **Authentication → Sign-in method → Email/Password**.
 4. Create a **Cloud Firestore** database.
-5. In App Check, register your web app with reCAPTCHA Enterprise or reCAPTCHA v3, then enforce App Check for callable Cloud Functions after configuring the client App Check provider. The callable functions in this starter enforce App Check.
+5. In App Check, register your web app with reCAPTCHA v3. Copy the reCAPTCHA site key into `appCheckSiteKey` in `firebase-config.js`. After testing, enforce App Check for callable Cloud Functions. The callable functions in this starter require valid App Check tokens.
 6. Replace the placeholder values in `firebase-config.js` with the web app config and your Razorpay Key ID. This file contains public web configuration only, not private credentials.
 
 ## 2. Configure Razorpay (test mode first)
@@ -27,7 +27,7 @@ The online checkout uses Razorpay Checkout. The backend calculates prices from i
 
 1. Register an account from the customer checkout on the website.
 2. In Firebase Console → Authentication, copy that user's UID.
-3. From the `functions` directory, use Firebase Admin SDK in a trusted local admin script or the Firebase console's supported custom-claims workflow to set the custom claim `admin: true` for that UID. Never expose a service-account key in the repository or browser.
+3. From the `functions` directory, authenticate locally with Google Application Default Credentials (for example, `gcloud auth application-default login`), then run `npm install` and `npm run make-admin -- your-account-email@example.com`. Never expose a service-account key in the repository or browser.
 4. Sign in at `/admin.html`.
 
 Only accounts with the admin custom claim can read all orders or change order statuses. Firestore rules block direct client creation and editing of orders; Cloud Functions perform order creation and payment verification.
@@ -43,7 +43,7 @@ Only accounts with the admin custom claim can read all orders or change order st
 
 ## Current implementation boundaries
 
-The starter has a fixed server-side menu matching the eight dishes in the current website. Update the menu map in `functions/index.js` whenever prices or products change. The customer account is required to place an order. COD orders are stored with status `received`; online orders are confirmed only after server-side signature verification. Payment capture/refund, SMS/WhatsApp notifications, live GPS tracking and delivery partner allocation are not included.
+The starter has a fixed server-side menu matching the eight dishes in the current website. Update the menu map in `functions/index.js` whenever prices or products change. The customer account is required to place an order. COD orders are stored with status `received`; online orders are confirmed only after server-side signature verification. Refund handling, SMS/WhatsApp notifications, live GPS tracking and delivery partner allocation are not included. Authorized Razorpay payments are captured by the payment-verification function.
 
 
 ## Admin account provisioning
