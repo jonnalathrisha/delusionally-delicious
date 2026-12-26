@@ -44,3 +44,13 @@ Only accounts with the admin custom claim can read all orders or change order st
 ## Current implementation boundaries
 
 The starter has a fixed server-side menu matching the eight dishes in the current website. Update the menu map in `functions/index.js` whenever prices or products change. The customer account is required to place an order. COD orders are stored with status `received`; online orders are confirmed only after server-side signature verification. Payment capture/refund, SMS/WhatsApp notifications, live GPS tracking and delivery partner allocation are not included.
+
+
+## Admin account provisioning
+
+1. Register your own customer account from checkout first.
+2. Authenticate on your own computer with Google Application Default Credentials (for example, run `gcloud auth application-default login`).
+3. From the `functions` directory, install dependencies with `npm install`, then run `npm run make-admin -- your-account-email@example.com`.
+4. Sign out and sign in again at `/admin.html` so Firebase refreshes your admin claim.
+
+The `functions/set-admin.js` script is for local trusted use only. Do not deploy it or commit service-account credentials.
