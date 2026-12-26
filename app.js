@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
-import { firebaseConfig, razorpayKeyId } from "./firebase-config.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";\nimport { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
+import { firebaseConfig, razorpayKeyId, appCheckSiteKey } from "./firebase-config.js";
 
 const configured = !firebaseConfig.apiKey.startsWith("YOUR_") && !firebaseConfig.projectId.startsWith("YOUR_");
 const checkout = document.getElementById("checkoutDialog");
@@ -43,7 +43,7 @@ if (configured) {
 accountForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!auth) return message("Add your Firebase configuration first.", true);
-  const data = new FormData(accountForm), email = data.get("email"), password = data.get("password");
+  const data = new FormData(accountForm, event.submitter), email = data.get("email"), password = data.get("password");
   try {
     if (data.get("action") === "signup") await createUserWithEmailAndPassword(auth, email, password);
     else await signInWithEmailAndPassword(auth, email, password);
@@ -90,7 +90,7 @@ orderForm.addEventListener("submit", async event => {
   finally { submit.disabled = false; }
 });
 function finishOrder(text) {
-  cart.clear(); renderCart(); message(text); orderForm.reset();
+  window.ddCart.clear(); window.ddRenderCart(); message(text); orderForm.reset();
   setTimeout(() => checkout.close(), 3500);
 }
 function loadRazorpay() {
