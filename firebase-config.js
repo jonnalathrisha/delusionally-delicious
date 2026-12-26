@@ -1,12 +1,15 @@
-// Copy your Firebase web app config from Firebase Console → Project settings → Your apps.
-// Never put service-account JSON or Razorpay secret keys in this file.
+// Firebase web app configuration for Delusionally Delicious.
+// This is client-side configuration; never put service-account JSON or payment secrets here.
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_WEB_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyB9_DKFRcD3A8RSydrtIbCJ0Jk4GzB95cQ",
+  authDomain: "delusionally-delicious.firebaseapp.com",
+  projectId: "delusionally-delicious",
+  storageBucket: "delusionally-delicious.firebasestorage.app",
+  messagingSenderId: "931425035350",
+  appId: "1:931425035350:web:d6175317277df1a43947f7",
+  measurementId: "G-SYPSQYQFFZ"
 };
+
+// Add these after creating the corresponding provider credentials.
 export const razorpayKeyId = "YOUR_RAZORPAY_KEY_ID";
 export const appCheckSiteKey = "YOUR_RECAPTCHA_V3_SITE_KEY";
