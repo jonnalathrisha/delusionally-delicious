@@ -1,0 +1,46 @@
+# Firebase + Razorpay setup
+
+The repository now contains the Firebase client integration, Firestore rules, Cloud Functions, and a simple admin order dashboard. **It will not accept real orders until you complete the setup below.** Do not commit private keys or service-account files.
+
+## 1. Create Firebase project
+
+1. Create a project at https://console.firebase.google.com/.
+2. Add a Web App and copy its Firebase config.
+3. Enable **Authentication → Sign-in method → Email/Password**.
+4. Create a **Cloud Firestore** database.
+5. In App Check, register your web app with reCAPTCHA Enterprise or reCAPTCHA v3, then enforce App Check for callable Cloud Functions after configuring the client App Check provider. The callable functions in this starter enforce App Check.
+6. Replace the placeholder values in `firebase-config.js` with the web app config and your Razorpay Key ID. This file contains public web configuration only, not private credentials.
+
+## 2. Configure Razorpay (test mode first)
+
+1. Create a Razorpay account and use its **test mode** keys.
+2. From the repository root, install Firebase CLI and sign in: `npm install -g firebase-tools`, then `firebase login`.
+3. Set the Firebase project: `firebase use --add`.
+4. Set secrets (never paste these into source files):
+   `firebase functions:secrets:set RAZORPAY_KEY_ID`
+   `firebase functions:secrets:set RAZORPAY_KEY_SECRET`
+5. Deploy: `firebase deploy --only firestore:rules,functions,hosting`.
+
+The online checkout uses Razorpay Checkout. The backend calculates prices from its own menu map and verifies the payment signature before confirming an order. Switch to live keys only after testing and completing your payment-provider onboarding.
+
+## 3. Create the first admin account
+
+1. Register an account from the customer checkout on the website.
+2. In Firebase Console → Authentication, copy that user's UID.
+3. From the `functions` directory, use Firebase Admin SDK in a trusted local admin script or the Firebase console's supported custom-claims workflow to set the custom claim `admin: true` for that UID. Never expose a service-account key in the repository or browser.
+4. Sign in at `/admin.html`.
+
+Only accounts with the admin custom claim can read all orders or change order statuses. Firestore rules block direct client creation and editing of orders; Cloud Functions perform order creation and payment verification.
+
+## 4. Important launch checklist
+
+- Configure Firebase App Check for the deployed domain before allowing real traffic.
+- Set up Firebase billing/Blaze if required by Cloud Functions and external payment calls.
+- Test COD and Razorpay in test mode, including failed and dismissed payments.
+- Add delivery charges, tax/GST rules, cancellation/refund workflows, privacy policy and terms before launch.
+- Confirm your branch coverage, food prices, phone number and delivery areas.
+- Use HTTPS and monitor Firebase logs and billing.
+
+## Current implementation boundaries
+
+The starter has a fixed server-side menu matching the eight dishes in the current website. Update the menu map in `functions/index.js` whenever prices or products change. The customer account is required to place an order. COD orders are stored with status `received`; online orders are confirmed only after server-side signature verification. Payment capture/refund, SMS/WhatsApp notifications, live GPS tracking and delivery partner allocation are not included.
