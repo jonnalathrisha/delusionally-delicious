@@ -75,9 +75,20 @@ exports.verifyRazorpayPayment = onCall({ region: "asia-south1", enforceAppCheck:
   if (!snap.exists || snap.data().userId !== request.auth.uid) throw new HttpsError("not-found", "Order not found.");
   const order = snap.data();
   if (order.razorpayOrderId !== razorpay_order_id) throw new HttpsError("failed-precondition", "Payment order does not match.");
-  const expected = crypto.createHmac("sha256", razorpayKeySecret.value()).update(razorpay_order_id + "|" + razorpay_payment_id).digest("hex");
+  const razorpay = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: razorpayKeySecret.value() });\n  const payment = await razorpay.payments.fetch(razorpay_payment_id);\n  if (payment.order_id !== razorpay_order_id || !["captured", "authorized"].includes(payment.status)) throw new HttpsError("failed-precondition", "Payment has not been successfully authorized.");\n  const expected = crypto.createHmac("sha256", razorpayKeySecret.value()).update(razorpay_order_id + "|" + razorpay_payment_id).digest("hex");
   const a = Buffer.from(expected), b = Buffer.from(razorpay_signature);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) throw new HttpsError("permission-denied", "Payment signature is invalid.");
   await ref.update({ paymentStatus: "paid", orderStatus: "received", razorpayPaymentId: razorpay_payment_id, updatedAt: FieldValue.serverTimestamp() });
   return { verified: true };
+});
+\nexports.updateFoodOrderStatus = onCall({ region: "asia-south1", enforceAppCheck: true }, async request => {
+  if (!request.auth || request.auth.token.admin !== true) throw new HttpsError("permission-denied", "Administrator access required.");
+  const { orderId, orderStatus } = request.data || {};
+  const allowed = ["received", "preparing", "out_for_delivery", "delivered", "cancelled"];
+  if (typeof orderId !== "string" || !allowed.includes(orderStatus)) throw new HttpsError("invalid-argument", "Invalid order status.");
+  const ref = db.collection("orders").doc(orderId);
+  const snap = await ref.get();
+  if (!snap.exists) throw new HttpsError("not-found", "Order not found.");
+  await ref.update({ orderStatus, updatedAt: FieldValue.serverTimestamp() });
+  return { updated: true };
 });
