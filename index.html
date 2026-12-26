@@ -47,6 +47,7 @@
     .qty{display:flex;align-items:center;gap:8px}.qty button{border:0;background:#f8e8df;border-radius:8px;width:27px;height:27px;font-weight:900}
     .cart-total{border-top:1px solid #ead8cd;padding-top:16px}.total-row{display:flex;justify-content:space-between;font-weight:900;font-size:1.15rem;margin:10px 0 16px}
     .checkout{width:100%;padding:13px}.note{font-size:.78rem;color:var(--muted);line-height:1.5;margin-top:10px}
+    dialog{width:min(560px,calc(100% - 24px));border:0;border-radius:20px;padding:24px;background:#fffaf6;color:var(--ink);box-shadow:0 25px 80px #0003}dialog::backdrop{background:#21171399}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkout-grid .wide{grid-column:1/-1}.checkout-grid input,.checkout-grid textarea,.checkout-grid select{width:100%;padding:11px;border:1px solid #ead8cd;border-radius:10px;background:white}.checkout-grid textarea{min-height:78px}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{border:1px solid #edcfc0;border-radius:999px;padding:10px 15px;background:#fff;color:var(--ink)}#checkoutStatus{min-height:22px;font-size:.9rem}@media(max-width:480px){.checkout-grid{grid-template-columns:1fr}.checkout-grid .wide{grid-column:auto}}
     @media(max-width:600px){.topbar{padding:10px 14px}.brand span{font-size:.92rem}.hero{padding:38px 16px}.section-head{align-items:start}.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item{padding:8px;border-radius:15px}.item img{height:125px}.item h3{font-size:.95rem}.description{font-size:.8rem;min-height:54px}.add{padding:8px 10px;font-size:.8rem}.price{font-size:1rem}main{padding:26px 12px 48px}}
     @media(max-width:370px){.menu{grid-template-columns:1fr}.item img{height:180px}}
   </style>
@@ -96,7 +97,7 @@
       {id:7,name:"Choco Storm",price:250,category:"Desserts",image:"chocostorm.jpeg",description:"A chocolatey treat for your sweetest moments."},
       {id:8,name:"Taco Tornado",price:200,category:"Snacks",image:"taco.jpeg",description:"A flavour-packed snack with a little twist."}
     ];
-    const cart = new Map(); let category = "All";
+    const cart = new Map(); let category = "All";\n    window.ddCart = cart;
     const menu = document.getElementById("menu");
     const money = n => "₹" + n.toLocaleString("en-IN");
     function renderMenu(){
@@ -111,13 +112,13 @@
       document.getElementById("cartLines").innerHTML=lines.length?lines.map(([id,q])=>{const p=products.find(x=>x.id===id);return `<div class="cart-line"><div><strong>${p.name}</strong><small>${money(p.price)} each · ${money(p.price*q)}</small></div><div class="qty"><button data-qty="${id}" data-delta="-1" aria-label="Remove one ${p.name}">−</button><span>${q}</span><button data-qty="${id}" data-delta="1" aria-label="Add one ${p.name}">+</button></div></div>`}).join(""):'<div class="empty">Your cart is empty.<br>Find something delicious!</div>';
       document.getElementById("total").textContent=money(lines.reduce((sum,[id,q])=>sum+products.find(p=>p.id===id).price*q,0));
     }
-    function showCart(show){document.getElementById("drawer").classList.toggle("show",show);document.getElementById("overlay").classList.toggle("show",show)}
+    window.ddRenderCart = renderCart;\n    function showCart(show){document.getElementById("drawer").classList.toggle("show",show);document.getElementById("overlay").classList.toggle("show",show)}
     menu.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const id=Number(b.dataset.add);cart.set(id,(cart.get(id)||0)+1);renderCart();b.textContent="Added ✓";setTimeout(()=>{if(b.isConnected)b.textContent="+ Add"},800)});
     document.getElementById("cartLines").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(!b)return;const id=Number(b.dataset.qty),next=(cart.get(id)||0)+Number(b.dataset.delta);if(next<=0)cart.delete(id);else cart.set(id,next);renderCart()});
     document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;category=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderMenu()});
     document.getElementById("search").addEventListener("input",renderMenu);document.getElementById("sort").addEventListener("change",renderMenu);
     document.getElementById("openCart").addEventListener("click",()=>showCart(true));document.getElementById("closeCart").addEventListener("click",()=>showCart(false));document.getElementById("overlay").addEventListener("click",()=>showCart(false));
-    document.getElementById("checkout").addEventListener("click",()=>{if(!cart.size){alert("Your cart is empty. Add something delicious first!");return}alert("Thanks for trying Delusionally Delicious! This is a demo checkout, so no order or payment has been placed.");});
+    document.getElementById("closeCheckout").addEventListener("click",()=>document.getElementById("checkoutDialog").close());
     document.getElementById("year").textContent=new Date().getFullYear();renderMenu();renderCart();
   </script>
 </body>
