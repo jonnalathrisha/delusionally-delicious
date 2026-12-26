@@ -86,6 +86,25 @@
     <div class="cart-lines" id="cartLines"></div>
     <div class="cart-total"><div class="total-row"><span>Total</span><span id="total">₹0</span></div><button class="primary checkout" id="checkout">Continue to checkout</button><p class="note">Demo checkout: no payment or order is processed. Connect a secure ordering backend to accept real orders.</p></div>
   </aside>
+  <dialog id="checkoutDialog">
+    <div class="dialog-head"><h2>Complete your order</h2><button type="button" class="icon-button" id="closeCheckout" aria-label="Close checkout">×</button></div>
+    <p id="accountState" class="note">Sign in or create an account to place an order.</p>
+    <form id="accountForm" class="checkout-grid">
+      <input class="wide" name="email" type="email" placeholder="Email address" autocomplete="email" required>
+      <input class="wide" name="password" type="password" placeholder="Password (at least 6 characters)" minlength="6" autocomplete="current-password" required>
+      <button class="secondary" name="action" value="signin" type="submit">Sign in</button><button class="secondary" name="action" value="signup" type="submit">Create account</button>
+    </form>
+    <button type="button" class="secondary" id="signOut" hidden>Sign out</button>
+    <hr style="border:0;border-top:1px solid #ead8cd;margin:18px 0">
+    <form id="orderForm" class="checkout-grid">
+      <input name="name" placeholder="Full name" autocomplete="name" required minlength="2" class="wide">
+      <input name="phone" placeholder="Phone number" autocomplete="tel" required class="wide">
+      <textarea name="address" placeholder="Full delivery address" autocomplete="street-address" required minlength="10" class="wide"></textarea>
+      <select name="paymentMethod" class="wide" required><option value="cod">Cash on Delivery</option><option value="razorpay">Pay online (Razorpay)</option></select>
+      <button type="submit" class="primary checkout wide">Place order</button>
+    </form>
+    <p id="checkoutStatus" role="status"></p><p class="note">Your order total is calculated securely on the server. Online payment is confirmed only after payment verification.</p>
+  </dialog>
   <script>
     const products = [
       {id:1,name:"Fingerino Burgerino",price:600,category:"Mains",image:"burgerr.webp",description:"A big, juicy burger for a seriously hungry mood."},
@@ -121,5 +140,6 @@
     document.getElementById("closeCheckout").addEventListener("click",()=>document.getElementById("checkoutDialog").close());
     document.getElementById("year").textContent=new Date().getFullYear();renderMenu();renderCart();
   </script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
