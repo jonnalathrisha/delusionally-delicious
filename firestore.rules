@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+
+    // Orders are created and updated only by trusted Cloud Functions.
+    match /orders/{orderId} {
+      allow create, update, delete: if false;
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+    }
+
+    // Menu changes are reserved for admins. Public menu is currently maintained in index.html.
+    match /menu/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
