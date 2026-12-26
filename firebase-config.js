@@ -8,4 +8,5 @@ export const firebaseConfig = {
   messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
   appId: "YOUR_FIREBASE_APP_ID"
 };
-export const razorpayKeyId = "YOUR_RAZORPAY_KEY_ID";\nexport const appCheckSiteKey = "YOUR_RECAPTCHA_V3_SITE_KEY";
+export const razorpayKeyId = "YOUR_RAZORPAY_KEY_ID";
+export const appCheckSiteKey = "YOUR_RECAPTCHA_V3_SITE_KEY";
