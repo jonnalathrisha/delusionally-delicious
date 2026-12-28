@@ -9,12 +9,12 @@
   <style>
     :root{--coral:#f36f61;--peach:#ffd7c2;--cream:#fff8f0;--ink:#332b28;--muted:#786d67;--green:#527b55}
     *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff8ef,#ffe9dc);min-height:100vh}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,rgba(255,248,239,.90),rgba(255,233,220,.86)),url("background.jpg") center/cover fixed;min-height:100vh}
     button,input,select{font:inherit} button{cursor:pointer}
     .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,5vw,64px);background:#fffaf5eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);border-bottom:1px solid #f4dfd1}
     .brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--coral);letter-spacing:-.5px}.brand img{width:42px;height:42px;object-fit:contain;border-radius:50%}
     .cart-button,.primary{border:0;border-radius:999px;padding:11px 18px;background:var(--coral);color:white;font-weight:750;box-shadow:0 7px 18px #f36f6130}.cart-button:hover,.primary:hover{filter:brightness(.95);transform:translateY(-1px)}
-    .hero{padding:54px 20px 42px;text-align:center;background:linear-gradient(#fff3e7d9,#fff3e7ed),url("background.jpg") center/cover}
+    .hero{padding:54px 20px 42px;text-align:center;background:linear-gradient(120deg,rgba(255,243,231,.82),rgba(255,220,199,.72)),url("background.jpg") center/cover;border-bottom:1px solid #f2d8c8}
     .hero img{width:min(180px,42vw);max-height:130px;object-fit:contain}
     .eyebrow{color:var(--green);font-size:.78rem;font-weight:850;letter-spacing:2px;text-transform:uppercase}
     h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.05;margin:12px 0;color:#d95e52;letter-spacing:-1.8px}
@@ -30,7 +30,7 @@
     .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
     .filter{border:1px solid #edcfc0;background:#fff9f4;color:var(--muted);padding:8px 14px;border-radius:99px}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}
     .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-    .item{background:#fffdf9;border:1px solid #f2e3d9;border-radius:20px;padding:12px;box-shadow:0 10px 30px #63351b0b;transition:.2s}
+    .item{background:rgba(255,253,249,.94);backdrop-filter:blur(8px);border:1px solid #f2e3d9;border-radius:20px;padding:12px;box-shadow:0 10px 30px #63351b12;transition:.2s}
     .item:hover{transform:translateY(-4px);box-shadow:0 15px 32px #63351b16}
     .item img{width:100%;height:175px;object-fit:cover;border-radius:14px;background:#f7eee7}
     .item-body{padding:7px 4px 3px}.tag{font-size:.72rem;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.8px}
@@ -114,7 +114,15 @@
       {id:5,name:"Dancing Donut",price:400,category:"Desserts",image:"donut.jpeg",description:"A delightful treat to make your day sweeter."},
       {id:6,name:"Wrap It Up",price:150,category:"Snacks",image:"franky.jpeg",description:"A tasty wrap for cravings on the go."},
       {id:7,name:"Choco Storm",price:250,category:"Desserts",image:"chocostorm.jpeg",description:"A chocolatey treat for your sweetest moments."},
-      {id:8,name:"Taco Tornado",price:200,category:"Snacks",image:"taco.jpeg",description:"A flavour-packed snack with a little twist."}
+      {id:8,name:"Taco Tornado",price:200,category:"Snacks",image:"taco.jpeg",description:"A flavour-packed snack with a little twist."},
+      {id:9,name:"Crispy Chicken Burger",price:229,category:"Mains",image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=85",description:"Crunchy chicken, fresh lettuce and a creamy house sauce."},
+      {id:10,name:"Loaded Cheese Fries",price:149,category:"Snacks",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",description:"Golden fries smothered in cheesy goodness."},
+      {id:11,name:"Margherita Pizza",price:279,category:"Mains",image:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85",description:"Classic pizza with tomato, mozzarella and fragrant basil."},
+      {id:12,name:"Creamy White Sauce Pasta",price:249,category:"Mains",image:"https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=85",description:"Comforting pasta tossed in a rich, silky white sauce."},
+      {id:13,name:"Chocolate Brownie",price:119,category:"Desserts",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85",description:"A fudgy chocolate brownie for your sweet cravings."},
+      {id:14,name:"Strawberry Milkshake",price:159,category:"Desserts",image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85",description:"A cool, creamy strawberry shake topped with smiles."},
+      {id:15,name:"Paneer Tikka Wrap",price:189,category:"Snacks",image:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=85",description:"Spiced paneer, crunchy veggies and a soft toasted wrap."},
+      {id:16,name:"Garlic Bread",price:129,category:"Snacks",image:"https://images.unsplash.com/photo-1619531040576-f94167406615?auto=format&fit=crop&w=900&q=85",description:"Warm, buttery garlic bread with herbs."}
     ];
     const cart = new Map(); let category = "All";
     window.ddCart = cart;
