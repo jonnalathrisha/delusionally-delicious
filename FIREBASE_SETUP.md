@@ -1,6 +1,6 @@
 # Firebase + Razorpay setup
 
-The repository now contains the Firebase client integration, Firestore rules, Cloud Functions, and a simple admin order dashboard. **It will not accept real orders until you complete the setup below.** Do not commit private keys or service-account files.
+The repository contains the Firebase client integration, Firestore rules, Cloud Functions, and a simple admin order dashboard. **It will not accept real orders until you complete the setup below.** Do not commit private keys or service-account files.
 
 ## 1. Create Firebase project
 
@@ -8,8 +8,10 @@ The repository now contains the Firebase client integration, Firestore rules, Cl
 2. Add a Web App and copy its Firebase config.
 3. Enable **Authentication → Sign-in method → Email/Password**.
 4. Create a **Cloud Firestore** database.
-5. In App Check, register your web app with reCAPTCHA v3. Copy the reCAPTCHA site key into `appCheckSiteKey` in `firebase-config.js`. After testing, enforce App Check for callable Cloud Functions. The callable functions in this starter require valid App Check tokens.
-6. Replace the placeholder values in `firebase-config.js` with the web app config and your Razorpay Key ID. This file contains public web configuration only, not private credentials.
+5. In Google Cloud Console, create a score-based **Web** reCAPTCHA Enterprise key for your website domain. Leave checkbox challenge disabled. Copy the key ID/site key into `appCheckSiteKey` in `firebase-config.js`.
+6. In Firebase Console → **App Check**, register the web app with the **reCAPTCHA Enterprise** provider and enter the same key. The client code uses `ReCaptchaEnterpriseProvider` and initializes App Check before Firebase Auth and Functions.
+7. Keep App Check enforcement off while testing. Never add `localhost` to a production reCAPTCHA key; use a separate development key/domain configuration if needed.
+8. The public Firebase web config and reCAPTCHA site key belong in the client file. Never put a reCAPTCHA secret key, service-account JSON, or payment secret in browser code.
 
 ## 2. Configure Razorpay (test mode first)
 
@@ -25,7 +27,7 @@ The online checkout uses Razorpay Checkout. The backend calculates prices from i
 
 ## 3. Create the first admin account
 
-1. Register an account from the customer checkout on the website.
+1. Register an account from customer checkout on the website.
 2. In Firebase Console → Authentication, copy that user's UID.
 3. From the `functions` directory, authenticate locally with Google Application Default Credentials (for example, `gcloud auth application-default login`), then run `npm install` and `npm run make-admin -- your-account-email@example.com`. Never expose a service-account key in the repository or browser.
 4. Sign in at `/admin.html`.
@@ -34,17 +36,16 @@ Only accounts with the admin custom claim can read all orders or change order st
 
 ## 4. Important launch checklist
 
-- Configure Firebase App Check for the deployed domain before allowing real traffic.
+- Configure App Check for the deployed domain before allowing real traffic.
 - Set up Firebase billing/Blaze if required by Cloud Functions and external payment calls.
 - Test COD and Razorpay in test mode, including failed and dismissed payments.
 - Add delivery charges, tax/GST rules, cancellation/refund workflows, privacy policy and terms before launch.
-- Confirm your branch coverage, food prices, phone number and delivery areas.
+- Confirm branch coverage, food prices, phone number and delivery areas.
 - Use HTTPS and monitor Firebase logs and billing.
 
 ## Current implementation boundaries
 
 The starter has a fixed server-side menu matching the eight dishes in the current website. Update the menu map in `functions/index.js` whenever prices or products change. The customer account is required to place an order. COD orders are stored with status `received`; online orders are confirmed only after server-side signature verification. Refund handling, SMS/WhatsApp notifications, live GPS tracking and delivery partner allocation are not included. Authorized Razorpay payments are captured by the payment-verification function.
-
 
 ## Admin account provisioning
 
