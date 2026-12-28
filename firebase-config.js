@@ -10,6 +10,6 @@ export const firebaseConfig = {
   measurementId: "G-SYPSQYQFFZ"
 };
 
-// Add these after creating the corresponding provider credentials.
+// Public reCAPTCHA Enterprise site key (Google Cloud key ID).
 export const razorpayKeyId = "YOUR_RAZORPAY_KEY_ID";
-export const appCheckSiteKey = "YOUR_RECAPTCHA_V3_SITE_KEY";
+export const appCheckSiteKey = "6Ld3HFIuAAAAAGlJ1epnkG8HC7H0mglLT_DVByg6";
